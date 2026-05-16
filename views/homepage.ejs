@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="google-translate-customization" content="">
+    <link rel="stylesheet" href="/css/HomePg.css">
+    <title><%= title || "Digital Health Record System - Kerala" %></title>
+</head>
+
+<body>
+    <div id="app">
+        <header class="header">
+            <nav class="container navbar">
+                <div class="logo">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" 
+                         viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" 
+                              d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 
+                                 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 
+                                 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12Z" />
+                    </svg>
+                    <h1 data-key="title"><%= appName || "HealthConnect Kerala" %></h1>
+                </div>
+                <div class="nav-control">
+                    <a href="/" class="navlink">Home</a>
+                    <a href="/about" class="navlink">About Us</a>
+                    <a href="/contact" class="navlink">Contact</a>
+                </div>
+                <div class="nav-login-btns">
+                    <!-- Doctor/Facility Login -->
+                    <a href="/signin?role=facility">
+                        <button class="btn btn-primary" data-key="facility_login">Facility Login</button>
+                    </a>
+                    <!-- Patient/User Login -->
+                    <a href="/signin?role=patient">
+                        <button class="btn btn-secondary" data-key="user_login">Patient Login</button>
+                    </a>
+                    <div id="google_translate_element"></div>
+                </div>
+            </nav>
+        </header>
+
+        <main>
+            <!-- Hero Section -->
+            <section class="hero-section">
+                <div class="container hero-content fade-in">
+                    <div class="hero-text">
+                        <h3 class="hero-title" data-key="hero-title">
+                            <%= heroTitle || "Your Health, One Scan Away" %>
+                        </h3>
+                        <p class="hero-desc" data-key="hero-desc">
+                            <%= heroDesc || "Each patient receives a unique digital Health ID card with a QR code. Doctors can scan this code for instant, secure access to medical history, ensuring fast check-ins and accurate care, anytime, anywhere." %>
+                        </p>
+                        <a href="/register/patient">
+                            <button class="hero-btn btn-secondary" data-key="hero-button">
+                                Generate Your Health ID
+                            </button>
+                        </a>
+                    </div>
+                    <div class="hero-img cnt">
+                        <div class="hero-img">
+                            <img src="/heroimg.png" alt="hero-img">
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Features Grid Section -->
+            <section class="features-section">
+                <div class="container">
+                    <div class="features-header">
+                        <h3 data-key="features_title">Our Mission and Goals</h3>
+                        <p data-key="features_subtitle">Enhancing public health and individual well-being.</p>
+                    </div>
+                    <div class="features-grid">
+                        <% features.forEach(function(feature){ %>
+                            <div class="feature-card">
+                                <div class="feature-icon"><%- feature.icon %></div>
+                                <h4 data-key="feature_title"><%= feature.title %></h4>
+                                <p data-key="feature_desc"><%= feature.desc %></p>
+                            </div>
+                        <% }) %>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <div class="container footer-content">
+                <p>&copy; <%= new Date().getFullYear() %> <%= appName || "HealthConnect Kerala" %>. All rights reserved.</p>
+                <p class="copyright-text" 
+                   data-key="footer_note"><%= footerNote || "A project for public health and sustainable development." %></p>
+            </div>
+        </footer>
+    </div>
+    
+    <!-- Google Translate -->
+    <script type="text/javascript">
+        function googleTranslateElementInit() {
+          new google.translate.TranslateElement(
+            {
+              pageLanguage: 'en',
+              includedLanguages: 'hi,kn,ml,pa,mr,or',
+              layout: google.translate.TranslateElement.InlineLayout.SIMPLE
+            },
+            'google_translate_element'
+          );
+        }
+    </script>
+    <script type="text/javascript"
+        src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+
+    <script src="/HomePg.js"></script>
+</body>
+</html>

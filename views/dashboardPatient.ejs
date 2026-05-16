@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Patient Dashboard</title>
+  <link rel="stylesheet" href="/css/dashboardPatient.css">
+</head>
+<body>
+  <div class="dashboard-container">
+
+    <!-- Header Section -->
+    <div class="header">
+      <div class="profile-info">
+        <h3>Welcome, <%= user.name %></h3>
+        <p><%=user.firstName%>&nbsp;<%=  user.lastName%></p>
+        <p>Health ID: <%= user.healthId %></p>
+        <p>Email: <%= user.email %></p>
+      </div>
+      <div class="profile-pic">
+        <img src="/images/profile.png" alt="Patient Photo" style="width:60px;height:60px;border-radius:50%;">
+      </div>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <div class="nav-tabs">
+      <a href="#" class="active">Overview</a>
+      <a href="#">Reports</a>
+      <a href="#">Appointments</a>
+      <a href="#">Prescriptions</a>
+      <a href="#">Settings</a>
+    </div>
+
+    <!-- Dashboard Grid -->
+    <div class="dashboard-grid">
+
+      <!-- Medical Reports -->
+      <div class="card">
+        <div class="card-icon">📄</div>
+        <h4>Medical Reports</h4>
+        <p>View and download your past medical records.</p>
+      </div>
+
+      <!-- Appointments -->
+      <div class="card upcoming">
+        <div class="card-icon">📅</div>
+        <h4>Upcoming Appointments</h4>
+        <p>No appointments scheduled yet.</p>
+      </div>
+
+      <!-- Prescriptions -->
+      <div class="card">
+        <div class="card-icon">💊</div>
+        <h4>Prescriptions</h4>
+        <p>Check your active and past prescriptions.</p>
+      </div>
+
+      <!-- Alerts -->
+      <div class="card alert-card">
+        <div class="card-icon">⚠️</div>
+        <h4>Health Alerts</h4>
+        <p>No active alerts at this time.</p>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

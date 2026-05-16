@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/regPage.css">
+</head>
+<body>
+  <div class="container">
+    <a href="/" class="back-link">&leftarrow; Back to Home</a>
+    <h1><%= appName || "HealthConnect Kerala" %></h1>
+    <p class="sub-heading">Sign in to access your account</p>
+
+    <form id="signinForm" method="POST">
+      <h2>Sign In</h2>
+      <p class="sub-heading">Choose your account type to continue</p>
+
+      <div class="form-group radio-group">
+        <input type="radio" id="patient" name="role" value="patient" checked>
+        <label for="patient">Patient</label>
+
+        <input type="radio" id="doctor" name="role" value="doctor">
+        <label for="doctor">Doctor</label>
+      </div>
+
+      <div class="form-group">
+        <label for="healthId">Health ID</label>
+        <input type="text" id="healthId" name="healthId" required>
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" required>
+      </div>
+
+      <button type="submit" class="btn">Sign In</button>
+
+      <p class="login-link">
+        Don't have an account?
+        <a href="/register/patient">Register here</a>
+      </p>
+    </form>
+  </div>
+
+  <script>
+    const form = document.getElementById("signinForm");
+
+    form.addEventListener("submit", function(e) {
+      e.preventDefault(); // prevent default form submission
+
+      const role = document.querySelector('input[name="role"]:checked').value;
+      const healthId = document.getElementById("healthId").value;
+      const password = document.getElementById("password").value;
+
+      // determine URL based on role
+      let url = "/signin";
+      if (role === "doctor") {
+        url += "?role=facility";
+      }
+
+      // use fetch API to POST data
+      fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ healthId, password })
+      })
+      .then(res => res.json())
+      .then(data => {
+        if(data.success){
+          // redirect based on role
+          if(role === "patient") window.location.href = "/patient/dashboard";
+          else window.location.href = "/facility/dashboard";
+        } else {
+          alert(data.message || "Login failed!");
+        }
+      })
+      .catch(err => console.error(err));
+    });
+  </script>
+</body>
+</html>

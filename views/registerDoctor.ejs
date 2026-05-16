@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Doctor Registration</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/regPage.css">
+</head>
+<body>
+  <div class="container">
+    <a href="/" class="back-link">&leftarrow; Back to Home</a>
+    <h1><%= appName || "HealthConnect Kerala" %></h1>
+    <p class="sub-heading">Create your doctor account</p>
+
+    <form action="/register/doctor" method="POST">
+      <div class="form-row">
+        <div class="form-group">
+          <label for="firstName">First Name</label>
+          <input type="text" id="firstName" name="firstName" required>
+        </div>
+        <div class="form-group">
+          <label for="lastName">Last Name</label>
+          <input type="text" id="lastName" name="lastName" required>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" required>
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" required>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="licenseNumber">Medical License Number</label>
+          <input type="text" id="licenseNumber" name="licenseNumber" required>
+        </div>
+        <div class="form-group">
+          <label for="specialization">Specialization</label>
+          <input type="text" id="specialization" name="specialization" required>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="hospital">Hospital / Facility</label>
+        <input type="text" id="hospital" name="hospital" required>
+      </div>
+
+      <div class="form-group">
+        <label for="phone">Phone Number</label>
+        <input type="tel" id="phone" name="phone" required>
+      </div>
+
+      <button type="submit" class="btn">Create Doctor Account</button>
+      <p class="login-link">
+        Already have an account? <a href="/signin">Sign in here</a>
+      </p>
+    </form>
+  </div>
+</body>
+</html>

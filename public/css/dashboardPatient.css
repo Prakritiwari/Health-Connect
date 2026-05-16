@@ -1,0 +1,128 @@
+/* --- General Reset & Body --- */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    background-color: #f4f6f8;
+    color: #333;
+}
+
+/* --- Container --- */
+.dashboard-container {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+/* --- Header --- */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #fff;
+    padding: 20px 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    margin-bottom: 30px;
+}
+
+.profile-info h3 {
+    margin: 0;
+    font-size: 1.8rem;
+}
+
+.profile-info p {
+    margin: 4px 0;
+    color: #666;
+    font-size: 0.95rem;
+}
+
+.profile-pic img {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #4CAF50;
+}
+
+/* --- Navigation Tabs --- */
+.nav-tabs {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 30px;
+    border-bottom: 2px solid #e0e0e0;
+}
+
+.nav-tabs a {
+    text-decoration: none;
+    padding: 10px 15px;
+    font-weight: 500;
+    color: #555;
+    border-bottom: 2px solid transparent;
+    transition: 0.3s;
+}
+
+.nav-tabs a:hover {
+    color: #4CAF50;
+    border-bottom: 2px solid #4CAF50;
+}
+
+.nav-tabs a.active {
+    color: #4CAF50;
+    border-bottom: 2px solid #4CAF50;
+}
+
+/* --- Dashboard Grid --- */
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+/* --- Cards --- */
+.card {
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+}
+
+.card-icon {
+    font-size: 28px;
+    margin-bottom: 12px;
+}
+
+/* --- Upcoming Appointments Card --- */
+.upcoming {
+    border-left: 5px solid #4CAF50;
+    background-color: #f7fff7;
+}
+
+/* --- Alerts Card --- */
+.alert-card {
+    border-left: 5px solid #ff9800;
+    background-color: #fff3e0;
+}
+
+/* --- Reports Card --- */
+.report-card {
+    border-left: 5px solid #2196F3;
+    background-color: #e8f4fd;
+}
+
+/* --- Responsive --- */
+@media(max-width: 768px){
+    .header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+}
